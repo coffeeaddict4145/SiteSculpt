@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteSculpt</title>
+
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fdfbf7;
+      color: #3d2b1f;
+      scroll-behavior: smooth;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: #f5f0e8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    header h1 {
+      margin: 0;
+      color: #6d4c41;
+    }
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #3d2b1f;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #a1887f;
+    }
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .hero {
+      background: #efe9e1;
+      padding: 6rem 2rem;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 250px;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .review {
+      max-width: 600px;
+      margin: auto;
+    }
+    .stars {
+      color: #fbc02d;
+      margin: 0.5rem 0;
+    }
+    button {
+      background: #6d4c41;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    button:hover {
+      background: #a1887f;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+    }
+    input, textarea {
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 100%;
+    }
+    footer {
+      background: #f5f0e8;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+    .faq {
+      max-width: 600px;
+      margin: auto;
+      text-align: left;
+    }
+    .faq p {
+      margin: 0.5rem 0;
+    }
+    .socials {
+      margin-top: 1rem;
+    }
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      color: #6d4c41;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    .socials a:hover {
+      color: #a1887f;
+    }
+    .socials i {
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SiteSculpt</h1>
+    <nav>
+      <a href="#vision">Vision</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Beautifully crafted sites tailored to your needs</h2>
+    <p>Websites that look amazing and work flawlessly.</p>
+    <a href="#contact"><button>Get Started</button></a>
+  </section>
+
+  <section id="vision">
+    <h2>Our Vision</h2>
+    <p>To code beautiful websites so you don’t have to.</p>
+  </section>
+
+  <section id="pricing" style="background:#efe9e1;">
+    <h2>Pricing</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Starter</h3>
+        <p>$50</p>
+        <p>Basic single-page website.</p>
+      </div>
+      <div class="card">
+        <h3>Professional</h3>
+        <p>$100</p>
+        <p>Multi-page site with modern design.</p>
+      </div>
+      <div class="card">
+        <h3>Custom</h3>
+        <p>Let’s Talk</p>
+        <p>We’ll tailor the perfect solution for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>What Our Clients Say</h2>
+    <div class="review">
+      <p id="review-text">“SiteSculpt transformed my business site into something beautiful.”</p>
+      <div class="stars">★★★★★</div>
+      <p id="reviewer">- Sarah K.</p>
+    </div>
+    <button onclick="prevReview()">Prev</button>
+    <button onclick="nextReview()">Next</button>
+  </section>
+
+  <section id="contact" style="background:#efe9e1;">
+    <h2>Get in Touch</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <p><b>How long does it take?</b> Usually 1–2 weeks depending on complexity.</p>
+      <p><b>Do you offer revisions?</b> Yes, revisions are included in all packages.</p>
+      <p><b>Can I request custom features?</b> Absolutely, we’ll discuss your needs.</p>
+    </div>
+  </section>
+
+  <section id="socials">
+    <h2>Follow Us</h2>
+    <div class="socials">
+      <a href="https://instagram.com/sitesculptt" target="_blank">
+        <i class="fa-brands fa-instagram"></i> @sitesculptt
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 SiteSculpt. All rights reserved.</p>
+    <p>Email: buildmywebb@gmail.com</p>
+  </footer>
+
+  <script>
+    // Reviews
+    const reviews = [
+      {text: "“SiteSculpt transformed my business site into something beautiful.”", name: "- Sarah K."},
+      {text: "“Affordable and professional. Highly recommended!”", name: "- John D."},
+      {text: "“They handled everything, I just shared my idea and got a website.”", name: "- Emily R."},
+      {text: "“I love how clean and modern my new site looks.”", name: "- Alex T."},
+      {text: "“Fast delivery and super responsive team.”", name: "- Maria L."},
+      {text: "“The best web service I’ve tried. Worth every penny.”", name: "- David P."},
+      {text: "“I’ll definitely come back for my next project.”", name: "- Nora S."}
+    ];
+    let currentReview = 0;
+    const reviewText = document.getElementById("review-text");
+    const reviewer = document.getElementById("reviewer");
+
+    function showReview(index) {
+      reviewText.textContent = reviews[index].text;
+      reviewer.textContent = reviews[index].name;
+    }
+    function prevReview() {
+      currentReview = (currentReview - 1 + reviews.length) % reviews.length;
+      showReview(currentReview);
+    }
+    function nextReview() {
+      currentReview = (currentReview + 1) % reviews.length;
+      showReview(currentReview);
+    }
+    setInterval(nextReview, 5000); // auto rotate
+
+    // Contact Form -> Gmail compose
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+      const subject = encodeURIComponent("New Contact from " + name);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message);
+      window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=buildmywebb@gmail.com&su=${subject}&body=${body}`,
+        "_blank"
+      );
+    });
+  </script>
+</body>
+</html>
+
+
+
+
